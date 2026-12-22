@@ -59,13 +59,13 @@
   Задача 1: сравнивать `roll`, а не `roll_d20`
 - [ ] משימה 1: `hit_chance` — בטווח 0.05–0.95  
   Задача 1: `hit_chance` в пределах 0.05–0.95
-- [ ] ד1 לוחם: `make_warrior`, `attacks_per_round`  
+- [x] ד1 לוחם: `make_warrior`, `attacks_per_round`  
   К1 Воин
-- [ ] ד2 קשת: `make_archer`, `hit_bonus`  
+- [x] ד2 קשת: `make_archer`, `hit_bonus`  
   К2 Стрелок
 - [ ] להוריד את ההערה מהבדיקות שלהן, `python tests.py` עובר  
   Раскомментировать их тесты, всё проходит
-- [ ] `commit` + `push`
+- [x] `commit` + `push`
 
 ## יום 2 — 23.12: קרב בחדר · День 2: бой в комнате
 

@@ -40,9 +40,16 @@ def make_warrior(name):
     """Input: name (text).
     Output: a creature dictionary with cls "warrior".
     Changes: nothing."""
-    # TODO: Return a new warrior with all 8 creature keys. Example stats: hp 30,
-    #       ac 16, atk 5, dmg 9.
-    return {}
+    warrior = {
+        "name": name, 
+        "cls": "warrior",
+        "hp": 30, 
+        "max_hp": 30, 
+        "ac": 16, 
+        "atk": 5, 
+        "dmg": 9,
+        "heal_used": False}
+    return warrior
 
 
 # Task C1 — Owner: Anna
@@ -51,9 +58,10 @@ def attacks_per_round(creature):
     """Input: creature (dictionary).
     Output: 2 for a warrior, 1 for everyone else.
     Changes: nothing."""
-    # TODO: Return how many attacks this creature makes in one round: 2 for a
-    #       warrior, 1 for everyone else.
-    return 0
+    if creature["cls"] == "warrior":
+        return 2
+    else:
+        return 1
 
 
 # Task C2 — Owner: Anna
@@ -62,9 +70,16 @@ def make_archer(name):
     """Input: name (text).
     Output: a creature dictionary with cls "archer".
     Changes: nothing."""
-    # TODO: Return a new archer with all 8 creature keys. Example stats: hp 24, ac
-    #       14, atk 5, dmg 8.
-    return {}
+    archer = {
+            "name": name, 
+            "cls": "archer",
+            "hp": 20, 
+            "max_hp": 20, 
+            "ac": 13, 
+            "atk": 6, 
+            "dmg": 13,
+            "heal_used": False}
+    return archer
 
 
 # Task C2 — Owner: Anna
@@ -73,9 +88,10 @@ def hit_bonus(creature):
     """Input: creature (dictionary).
     Output: ARCHERY_BONUS (2) for an archer, 0 for everyone else.
     Changes: nothing."""
-    # TODO: Return the class bonus to the hit roll: 2 for an archer, 0 for
-    #       everyone else.
-    return 0
+    if creature["cls"] == "archer":
+        return ARCHERY_BONUS
+    else:
+        return 0
 
 
 # Task C3 — Owner: Tal

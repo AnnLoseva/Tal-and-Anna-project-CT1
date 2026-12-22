@@ -100,16 +100,19 @@ def choose_target(side, targets):
     """Input: side ("players" or "monsters"), targets (list of creatures).
     Output: one living creature from targets, or None if all are dead."""
     alive_targets = living_targets(targets)
+    if alive_targets == []:
+        return None
+    chosen_target = None
     if side == "players":                           #  players attack monster with least HP (Health points)
-        min_hp = 9999
+        min_hp = alive_targets[0]["hp"]
+        chosen_target = alive_targets[0]
         for monster in alive_targets:
             if monster["hp"] < min_hp:
                 min_hp = monster["hp"]
                 chosen_target = monster
     else:                                           #monsters attack random alive character
-        rnd = random.randint(1,len(alive_targets)-1)
+        rnd = random.randint(0,len(alive_targets)-1)
         chosen_target = alive_targets[rnd]
-
 
     return chosen_target
 
@@ -121,6 +124,7 @@ def living_targets(targets):
     for creature in targets:
         if creature["hp"] > 0:
             alive.append(creature)
+    
     return alive
 
 
@@ -147,6 +151,8 @@ def apply_damage(target, amount):
     Output: nothing (None).
     Changes: target["hp"] goes down by amount, never below 0."""
     target["hp"] = target["hp"] - amount
+    if target["hp"] < 0:
+        target["hp"] = 0
 
 # Task 3 — Owner: Anna
 # The players' part of one round (rule 1).
@@ -161,12 +167,12 @@ def players_turn(party, monsters):
         target = choose_target("monsters", monsters)
         if target == None:
             return None
-        else:
-            roll = roll_d20()
-            extra_damage = heroes.sneak_damage(player, first_hit, ally_alive)
-            dmg = attack_damage(player, target, roll, extra_damage) * heroes.attacks_per_round(player)
+        roll = roll_d20()
+        extra_damage = heroes.sneak_damage(player, first_hit, ally_alive)
+        dmg = attack_damage(player, target, roll, extra_damage)
+        for i in range(heroes.attacks_per_round(player)):           
             apply_damage(target, dmg)
-            first_hit = False
+        first_hit = False
 
 
 
