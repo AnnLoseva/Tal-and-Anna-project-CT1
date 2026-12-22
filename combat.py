@@ -79,11 +79,12 @@ def roll_d20():
 def is_hit(atk, ac):
     """Checks if attack hits, based on roll and armor class. 
     Input: attack bonus of attacker, armor class of target."""
-    if roll_d20 == 20:
+    roll = roll_d20()
+    if roll == 20:
         return True
-    elif roll_d20 == 1:
+    elif roll == 1:
         return False
-    elif roll_d20 + atk >= ac:
+    elif roll + atk >= ac:
         return True
     else:
         return False
