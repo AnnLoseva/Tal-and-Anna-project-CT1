@@ -46,21 +46,21 @@ MAX_ROUNDS = 100
 # Make one creature (used for any creature that is not made in heroes.py).
 # TODO (Anna): the keys must match the DATA block in data.py: name, cls, hp,
 #              max_hp, ac, atk, dmg, heal_used.
-def make_creature(name, cls, health_points, armor_class, attack, damage):
-    """Make creature. 
-    Input - Name, Class, Health Points, Armor Class, Attack, Damage.
-    Output - Dictionary with creature's stats and alive status"""
-    hero = {
+def make_creature(name, cls, hp, ac, atk, dmg):
+    """Input: name (text), cls (text), hp, ac, atk, dmg (numbers).
+    Output: a creature dictionary with all 8 keys; max_hp is the same as hp.
+    Changes: nothing."""
+    creature = {
         "name": name,
         "cls": cls,
-        "health_points": health_points,
-        "armor_class": armor_class,
-        "attack": attack,
-        "damage": damage,
-        "alive": True,
-        "healUsed": False
+        "hp": hp,
+        "max_hp": hp,
+        "ac": ac,
+        "atk": atk,
+        "dmg": dmg,
+        "heal_used": False
     }
-    return hero
+    return creature
 
 
 # Task 1 — Owner: Anna
@@ -76,14 +76,14 @@ def roll_d20():
 # TODO (Anna): the agreed signature is is_hit(roll, atk, bonus, ac). roll must be
 #              a parameter, not a call to roll_d20, so tests can pass fixed
 #              numbers. tests.py calls it with 4 arguments.
-def is_hit(attack_bonus, ac):
+def is_hit(atk, ac):
     """Checks if attack hits, based on roll and armor class. 
     Input: attack bonus of attacker, armor class of target."""
     if roll_d20 == 20:
         return True
     elif roll_d20 == 1:
         return False
-    elif roll_d20 + attack_bonus >= ac:
+    elif roll_d20 + atk >= ac:
         return True
     else:
         return False
@@ -111,12 +111,12 @@ def choose_target(side, targets):
     Output: one living creature from targets, or None if all are dead."""
     if side == "players":
         if targets[0]["hp"] > 0:
-            minHP = targets[0]["hp"]
+            min_hp = targets[0]["hp"]
             chosen_target = targets[0]
         for monster in targets:
             if monster["hp"] > 0:
-                if monster["hp"] < minHP:
-                    minHP = monster["hp"]
+                if monster["hp"] < min_hp:
+                    min_hp = monster["hp"]
                     chosen_target = monster
     else:
         rnd = random.randint(1,len(targets))
