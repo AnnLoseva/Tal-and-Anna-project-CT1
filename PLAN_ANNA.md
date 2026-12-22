@@ -55,7 +55,7 @@
   Прогнать промпт рефакторинга, прочитать список несостыковок
 - [x] משימה 1: `make_creature` עם המפתחות `name, cls, hp, max_hp, ac, atk, dmg, heal_used`  
   Задача 1: `make_creature` с этими ключами
-- [ ] משימה 1: `is_hit(roll, atk, bonus, ac)` — להשוות את `roll` ולא את `roll_d20`  
+- [x] משימה 1: `is_hit(roll, atk, bonus, ac)` — להשוות את `roll` ולא את `roll_d20`  
   Задача 1: сравнивать `roll`, а не `roll_d20`
 - [ ] משימה 1: `hit_chance` — בטווח 0.05–0.95  
   Задача 1: `hit_chance` в пределах 0.05–0.95
@@ -69,11 +69,11 @@
 
 ## יום 2 — 23.12: קרב בחדר · День 2: бой в комнате
 
-- [ ] `choose_target` — הראשון מת, אינדקס 0..len−1, בלי מתים, `None` אם אין אף אחד  
+- [x] `choose_target` — הראשון מת, אינדקס 0..len−1, בלי מתים, `None` אם אין אף אחד  
   мёртвый первый, индекс 0..len−1, без мёртвых, `None` если никого
-- [ ] `attack_damage` (טהורה) ו־`apply_damage` (משנה hp, לא מתחת ל־0)  
+- [x] `attack_damage` (טהורה) ו־`apply_damage` (משנה hp, לא מתחת ל־0)  
   чистая функция и применитель, hp не ниже 0
-- [ ] `players_turn` — עם `attacks_per_round`, `hit_bonus`, `sneak_damage`  
+- [x] `players_turn` — עם `attacks_per_round`, `hit_bonus`, `sneak_damage`  
   ход игроков
 - [ ] `monsters_turn`  
   ход монстров

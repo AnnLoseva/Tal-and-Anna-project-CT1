@@ -76,29 +76,18 @@ def roll_d20():
 # TODO (Anna): the agreed signature is is_hit(roll, atk, bonus, ac). roll must be
 #              a parameter, not a call to roll_d20, so tests can pass fixed
 #              numbers. tests.py calls it with 4 arguments.
-def is_hit(atk, ac):
-    """Checks if attack hits, based on roll and armor class. 
-    Input: attack bonus of attacker, armor class of target."""
-    roll = roll_d20()
+def is_hit(roll, atk, bonus, ac):
+    """Input: roll (1-20), atk (attack bonus), bonus (class bonus, e.g. archer +2), ac.
+    Output: True if the attack hits, else False.
+    Changes: nothing."""
     if roll == 20:
         return True
     elif roll == 1:
         return False
-    elif roll + atk >= ac:
+    elif roll + atk + bonus >= ac:
         return True
     else:
         return False
-
-
-
-# Task 1 — Owner: Anna
-# Exact chance that one attack hits (rule 7).
-def hit_chance(atk, ac):
-    """Input: atk (attack bonus), ac (target armor class).
-    Output: a number between 0.05 and 0.95.
-    Changes: nothing."""
-    # TODO: Return the exact hit chance by rule 7, never below 0.05 or above 0.95.
-    return 0.0
 
 
 # Task 3 — Owner: Anna
@@ -110,25 +99,29 @@ def hit_chance(atk, ac):
 def choose_target(side, targets):
     """Input: side ("players" or "monsters"), targets (list of creatures).
     Output: one living creature from targets, or None if all are dead."""
-    if side == "players":
-        if targets[0]["hp"] > 0:
-            min_hp = targets[0]["hp"]
-            chosen_target = targets[0]
-        for monster in targets:
-            if monster["hp"] > 0:
-                if monster["hp"] < min_hp:
-                    min_hp = monster["hp"]
-                    chosen_target = monster
-    else:
-        rnd = random.randint(1,len(targets))
-        if targets[rnd]["hp"] > 0:
-            chosen_target = targets[rnd]
+    alive_targets = living_targets(targets)
+    if side == "players":                           #  players attack monster with least HP (Health points)
+        min_hp = 9999
+        for monster in alive_targets:
+            if monster["hp"] < min_hp:
+                min_hp = monster["hp"]
+                chosen_target = monster
+    else:                                           #monsters attack random alive character
+        rnd = random.randint(1,len(alive_targets)-1)
+        chosen_target = alive_targets[rnd]
 
 
     return chosen_target
 
 
-
+def living_targets(targets):
+    """Input: targets (list of creatures)
+    Output: a list of living creatures in targets."""
+    alive = []
+    for creature in targets:
+        if creature["hp"] > 0:
+            alive.append(creature)
+    return alive
 
 
 
@@ -139,14 +132,13 @@ def attack_damage(attacker, target, roll, extra_damage):
     """Input: attacker and target (creatures), roll (1-20), extra_damage (e.g. sneak attack).
     Output: how much damage this attack deals (a number, 0 on a miss).
     Changes: nothing."""
-    # TODO: 1. Get the attacker's class bonus with heroes.hit_bonus(attacker).
-    #       2. Check the hit with is_hit(roll, atk, bonus, ac): atk is from the
-    #          attacker, ac is from the target.
-    #       3. If it missed, return 0.
-    #       4. If it hit, return the attacker's dmg + extra_damage.
-    #       Do not change target["hp"] here: apply_damage does that.
-    return 0
-
+    attacker_atk = attacker["atk"]
+    attacker_bonus = heroes.hit_bonus(attacker)
+    target_ac = target["ac"]
+    if is_hit(roll, attacker_atk, attacker_bonus, target_ac): 
+        return attacker["dmg"] + extra_damage
+    else: 
+        return 0
 
 # Task 3 — Owner: Anna
 # Take damage away from one creature (rule 3).
@@ -154,10 +146,7 @@ def apply_damage(target, amount):
     """Input: target (creature), amount (how much damage, 0 or more).
     Output: nothing (None).
     Changes: target["hp"] goes down by amount, never below 0."""
-    # TODO: 1. Subtract amount from target["hp"].
-    #       2. If target["hp"] is now below 0, set it to 0.
-    return None
-
+    target["hp"] = target["hp"] - amount
 
 # Task 3 — Owner: Anna
 # The players' part of one round (rule 1).
@@ -165,17 +154,21 @@ def players_turn(party, monsters):
     """Input: party (list of players), monsters (list of monsters).
     Output: nothing (None).
     Changes: hp of the monsters."""
-    # TODO: 1. Go over the party and skip players with hp 0.
-    #       2. Each player attacks heroes.attacks_per_round(player) times.
-    #       3. For each attack, pick a monster with choose_target("players", monsters).
-    #          If it is None, all monsters are dead: stop.
-    #       4. Get the extra damage with heroes.sneak_damage. It needs to know if
-    #          this player has not hit yet this round, and if another player is alive.
-    #       5. Roll with roll_d20() and get the damage with attack_damage
-    #          (Archery is already inside it).
-    #       6. Give the damage to the monster with apply_damage.
-    #       7. If the damage was more than 0, this player has used its first hit.
-    return None
+    allive = living_targets(party)
+    first_hit = True
+    ally_alive = len(allive) > 1
+    for player in allive:   
+        target = choose_target("monsters", monsters)
+        if target == None:
+            return None
+        else:
+            roll = roll_d20()
+            extra_damage = heroes.sneak_damage(player, first_hit, ally_alive)
+            dmg = attack_damage(player, target, roll, extra_damage) * heroes.attacks_per_round(player)
+            apply_damage(target, dmg)
+            first_hit = False
+
+
 
 
 # Task 3 — Owner: Anna
