@@ -24,7 +24,8 @@ import ui_input
 
 N_RUNS = 1000  # how many times the dungeon is played
 
-# Global variables (on_click needs them)
+# Global variables are allowed ONLY here: turtle calls on_click(x, y) by itself
+# and cannot get a return value. No other file uses global.
 screen_name = "setup"  # "setup" or "results"
 party = []             # list of players
 dungeon = []           # list of rooms

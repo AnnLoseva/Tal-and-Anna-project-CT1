@@ -6,6 +6,18 @@
 # No turtle in this file. Imports combat only.
 # The data shapes (party, dungeon, results, deaths) are explained in data.py.
 # ============================================================
+#
+# RULE ABOUT DATA CHANGES
+# 1. Calculation functions are PURE: they get data, return a number / True /
+#    False / a creature, and change nothing. Most functions must be like this -
+#    they are the easy ones to test with assert.
+# 2. Only a few small "apply" functions change data, and their docstring says
+#    exactly what in "Changes:".
+# 3. Functions never use global. Global variables exist ONLY in main.py, because
+#    turtle calls on_click(x, y) itself and cannot receive a return value.
+# 4. The simulation always plays on copies (copy_party, copy_dungeon), so the
+#    original party and dungeon are never changed.
+# ============================================================
 
 import combat
 
@@ -41,7 +53,7 @@ def copy_dungeon(dungeon):
 def run_dungeon(party, dungeon):
     """Input: party (list of players), dungeon (list of rooms).
     Output: index of the room where the party died, or -1 if it cleared all rooms.
-    Changes: hp of the party and the monsters."""
+    Changes: hp of the party and monsters given to it — always call it with copies."""
     # TODO: Play the rooms in order with the same party. Return the index of the
     #       room where the party wiped, or -1 if it cleared every room.
     return 0
@@ -56,9 +68,13 @@ def simulate(party, dungeon, n):
     """Input: party (list of players), dungeon (list of rooms), n (number of runs).
     Output: results - results[i] = [wins, wipes, hp_sum] for room i.
     Changes: nothing (every run uses copies)."""
-    # TODO: Play the dungeon n times, every time from fresh copies. Return
-    #       results: for each room, how many runs won it, how many wiped there,
-    #       and the total party hp left after winning it.
+    # TODO: 1. Make results with [0, 0, 0] for each room.
+    #       2. Repeat n times: use copy_party and copy_dungeon for every run.
+    #       3. In each run, play the rooms in order with combat.fight_room, on the
+    #          copies only.
+    #       4. On a "win", add 1 to wins and add the party's hp left to hp_sum.
+    #       5. On a "wipe", add 1 to wipes and stop this run.
+    #       6. Return results.
     return []
 
 
@@ -68,8 +84,11 @@ def count_deaths(party, dungeon, n):
     """Input: party (list of players), dungeon (list of rooms), n (number of runs).
     Output: deaths - dictionary {player_name: times_died}.
     Changes: nothing (every run uses copies)."""
-    # TODO: Play the dungeon n times, every time from fresh copies. Return how
-    #       many times each player died.
+    # TODO: 1. Make deaths with 0 for each player's name.
+    #       2. Repeat n times: use copy_party and copy_dungeon for every run.
+    #       3. Play the run with run_dungeon, on the copies only.
+    #       4. After the run, add 1 for every player in the copied party with hp 0.
+    #       5. Return deaths.
     return {}
 
 

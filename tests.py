@@ -21,10 +21,12 @@
 # ============================================================
 
 from heroes import make_warrior, attacks_per_round, make_archer, hit_bonus
-from heroes import make_rogue, sneak_damage, make_paladin, lay_on_hands
+from heroes import make_rogue, sneak_damage, make_paladin
+from heroes import heal_target, heal_amount, apply_heal, use_lay_on_hands
 from heroes import reset_heal, example_party
 from combat import make_creature, roll_d20, is_hit, hit_chance
-from combat import choose_target, attack, players_turn, monsters_turn, fight_room
+from combat import choose_target, attack_damage, apply_damage
+from combat import players_turn, monsters_turn, fight_room
 from data import make_monster, make_room, place_on_grid, example_dungeon
 from simulation import copy_party, copy_dungeon, run_dungeon, simulate, count_deaths
 from simulation import pass_percent, wipe_percents, sort_by_risk, difficulty_label
@@ -59,9 +61,21 @@ def run_tests():
     # ---- Tests for Task C4 (written by: Anna) ----
     # p = make_paladin("Pal")
     # w = make_warrior("War")
+    # assert heal_target([p, w]) == None        # edge: nobody is hurt
+    # assert use_lay_on_hands(p, [p, w]) == 0 and p["heal_used"] == False   # nobody hurt: not used
     # w["hp"] = 5
-    # assert lay_on_hands(p, [p, w]) == 10 and w["hp"] == 15
-    # assert lay_on_hands(p, [p, w]) == 0      # edge: only once per room
+    # assert heal_target([p, w]) == w
+    # assert heal_amount(w) == 10 and w["hp"] == 5   # pure: nothing changed yet
+    # apply_heal(w, 10)
+    # assert w["hp"] == 15
+    # w["hp"] = w["max_hp"] - 3
+    # assert heal_amount(w) == 3                # edge: never above max_hp
+    # apply_heal(w, heal_amount(w))
+    # assert w["hp"] == w["max_hp"]             # edge: exactly max_hp, not more
+    # w["hp"] = 5
+    # assert use_lay_on_hands(p, [p, w]) == 10 and w["hp"] == 15
+    # assert p["heal_used"] == True
+    # assert use_lay_on_hands(p, [p, w]) == 0   # edge: second use in the same room
     # reset_heal([p, w])
     # assert p["heal_used"] == False
 
@@ -96,8 +110,13 @@ def run_tests():
     # assert choose_target("players", [make_monster("ogre"), weak]) == weak
     # assert choose_target("players", []) == None   # edge: nobody to hit
     # t = make_monster("ogre")                       # 59 hp
-    # assert attack(make_warrior("W"), t, 20, 0) == True and t["hp"] == 50
-    # assert attack(make_rogue("R"), t, 20, 7) == True and t["hp"] == 36   # 7 + 7 sneak
+    # assert attack_damage(make_warrior("W"), t, 20, 0) == 9 and t["hp"] == 59   # pure: nothing changed yet
+    # assert attack_damage(make_rogue("R"), t, 20, 7) == 14   # 7 + 7 sneak
+    # apply_damage(t, 9)
+    # assert t["hp"] == 50
+    # apply_damage(t, 999)
+    # assert t["hp"] == 0                                   # edge: never below 0
+    # assert attack_damage(make_warrior("W"), t, 1, 0) == 0 # edge: roll 1 always misses
     # assert fight_room(example_party(), make_room(5, 5, [make_monster("goblin")])) == "win"
     # dead = make_warrior("W")
     # dead["hp"] = 0

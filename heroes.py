@@ -7,6 +7,18 @@
 # The creature dictionary is explained at the top of data.py.
 # ============================================================
 #
+# RULE ABOUT DATA CHANGES
+# 1. Calculation functions are PURE: they get data, return a number / True /
+#    False / a creature, and change nothing. Most functions must be like this -
+#    they are the easy ones to test with assert.
+# 2. Only a few small "apply" functions change data, and their docstring says
+#    exactly what in "Changes:".
+# 3. Functions never use global. Global variables exist ONLY in main.py, because
+#    turtle calls on_click(x, y) itself and cannot receive a return value.
+# 4. The simulation always plays on copies (copy_party, copy_dungeon), so the
+#    original party and dungeon are never changed.
+# ============================================================
+#
 # CLASS ABILITIES
 # - warrior - Extra Attack: attacks 2 times per round.
 # - archer  - Archery: +2 to the hit roll.
@@ -100,15 +112,53 @@ def make_paladin(name):
 
 
 # Task C4 — Owner: Tal
-# Lay on Hands: heal the living ally with the lowest hp.
-def lay_on_hands(paladin, party):
+# Lay on Hands, step 1: who needs healing the most.
+def heal_target(party):
+    """Input: party (list of players, the paladin is in it too).
+    Output: the living ally with the lowest hp who is hurt (hp < max_hp), or None.
+    Changes: nothing."""
+    # TODO: 1. Start with no target (None).
+    #       2. Go over the party. Skip players who are dead (hp 0) or not hurt
+    #          (hp equal to max_hp).
+    #       3. Remember the player with the lowest hp.
+    #       4. Return that player, or None if nobody was found.
+    return None
+
+
+# Task C4 — Owner: Tal
+# Lay on Hands, step 2: how much hp the target gets.
+def heal_amount(target):
+    """Input: target (creature).
+    Output: how much hp to heal (a number), never more than the target is missing.
+    Changes: nothing."""
+    # TODO: 1. Find how much hp is missing: max_hp - hp.
+    #       2. Return the smaller number: HEAL_AMOUNT or the missing hp.
+    return 0
+
+
+# Task C4 — Owner: Tal
+# Lay on Hands, step 3: give the hp to the target.
+def apply_heal(target, amount):
+    """Input: target (creature), amount (how much hp, from heal_amount).
+    Output: nothing (None).
+    Changes: target["hp"] goes up by amount."""
+    # TODO: 1. Add amount to target["hp"].
+    return None
+
+
+# Task C4 — Owner: Tal
+# Lay on Hands: the whole ability, made from the three functions above.
+def use_lay_on_hands(paladin, party):
     """Input: paladin (creature), party (list of players, the paladin is in it too).
     Output: how much hp was healed (0 if nothing happened).
     Changes: one ally's hp goes up, paladin["heal_used"] becomes True."""
-    # TODO: Lay on Hands: if the paladin is alive and has not used it in this
-    #       room, heal the living ally with the lowest hp by 10 (never above
-    #       max_hp) and mark it as used. If nobody is hurt, do not use it. Return
-    #       how much hp was healed.
+    # TODO: 1. If the paladin is dead or heal_used is True, return 0.
+    #       2. Find who to heal with heal_target(party). If it is None, return 0
+    #          (heal_used stays False).
+    #       3. Get the amount with heal_amount(target).
+    #       4. Heal with apply_heal(target, amount).
+    #       5. Set paladin["heal_used"] to True.
+    #       6. Return the amount.
     return 0
 
 

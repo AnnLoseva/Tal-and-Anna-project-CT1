@@ -31,6 +31,18 @@ python tests.py
 - `main.py`: starts the program and handles clicks
 - `tests.py`: assert tests (each person tests the other's code)
 
+## Code rules
+
+1. **Calculation functions are pure.** They get data, return a number / True /
+   False / a creature, and change nothing. Most functions must be like this:
+   they are the easy ones to test with `assert`.
+2. **Only a few small "apply" functions change data**, and their docstring says
+   exactly what in "Changes:".
+3. **Functions never use `global`.** Global variables exist only in `main.py`,
+   because turtle calls `on_click(x, y)` itself and cannot receive a return value.
+4. **The simulation always plays on copies** (`copy_party`, `copy_dungeon`), so
+   the original party and dungeon are never changed.
+
 ## Tasks
 
 | Task | What | File | Owner | Reviewer (day 4) |
