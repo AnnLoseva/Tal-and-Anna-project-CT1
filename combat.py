@@ -164,13 +164,13 @@ def players_turn(party, monsters):
     first_hit = True
     ally_alive = len(allive) > 1
     for player in allive:   
-        target = choose_target("monsters", monsters)
-        if target == None:
-            return None
-        roll = roll_d20()
-        extra_damage = heroes.sneak_damage(player, first_hit, ally_alive)
-        dmg = attack_damage(player, target, roll, extra_damage)
-        for i in range(heroes.attacks_per_round(player)):           
+        for i in range(heroes.attacks_per_round(player)):  
+            target = choose_target("players", monsters)
+            if target == None:
+                return None
+            extra_damage = heroes.sneak_damage(player, first_hit, ally_alive)
+            roll = roll_d20()         
+            dmg = attack_damage(player, target, roll, extra_damage)
             apply_damage(target, dmg)
         first_hit = False
 
@@ -188,7 +188,7 @@ def monsters_turn(monsters, party):
         target = choose_target("monsters", party)
         if target == None:
             return None
-        roll = roll_d20
+        roll = roll_d20()
         dmg = attack_damage(monster, target, roll, 0)
         apply_damage(target, dmg)
     return None
@@ -200,6 +200,7 @@ def fight_room(party, room):
     """Input: party (list of players), room (room dictionary).
     Output: True if all monsters died, False if all players died. If after 100 rounds monsters are still alive - return False.
     Changes: hp of the party and of room["monsters"], heal_used of the paladin."""
+    heroes.reset_heal(party)
     for round in range(MAX_ROUNDS):
         players_turn(party, room["monsters"])
         monsters_turn(room["monsters"], party)
@@ -208,8 +209,7 @@ def fight_room(party, room):
         if len(monsters) == 0:
             for player in players:
                 if player["cls"] == "paladin":
-                    if player["heal_used"] == True:
-                        player["heal_used"] = False
+                    if player["heal_used"] == False:
                         heroes.use_lay_on_hands(player, party)
             return True
         elif len(players) == 0:
