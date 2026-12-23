@@ -75,7 +75,7 @@
   чистая функция и применитель, hp не ниже 0
 - [x] `players_turn` — עם `attacks_per_round`, `hit_bonus`, `sneak_damage`  
   ход игроков
-- [ ] `monsters_turn`  
+- [x] `monsters_turn`  
   ход монстров
 - [ ] `fight_room` — `reset_heal` בהתחלה, `use_lay_on_hands` בסוף סבב, עד 100 סבבים  
   в начале `reset_heal`, в конце раунда лечение, лимит 100

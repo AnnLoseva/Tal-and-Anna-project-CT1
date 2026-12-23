@@ -183,12 +183,14 @@ def monsters_turn(monsters, party):
     """Input: monsters (list of monsters), party (list of players).
     Output: nothing (None).
     Changes: hp of the players."""
-    # TODO: 1. Go over the monsters and skip monsters with hp 0.
-    #       2. Pick a player with choose_target("monsters", party).
-    #          If it is None, all players are dead: stop.
-    #       3. Roll with roll_d20() and get the damage with attack_damage
-    #          (extra_damage is 0 for monsters).
-    #       4. Give the damage to the player with apply_damage.
+    alive = living_targets(monsters)
+    for monster in alive:
+        target = choose_target("monsters", party)
+        if target == None:
+            return None
+        roll = roll_d20
+        dmg = attack_damage(monster, target, roll, 0)
+        apply_damage(target, dmg)
     return None
 
 
@@ -196,15 +198,20 @@ def monsters_turn(monsters, party):
 # Fight one room until one side is dead (rules 5 and 6).
 def fight_room(party, room):
     """Input: party (list of players), room (room dictionary).
-    Output: "win" if all monsters died, "wipe" if all players died.
+    Output: True if all monsters died, False if all players died. If after 100 rounds monsters are still alive - return False.
     Changes: hp of the party and of room["monsters"], heal_used of the paladin."""
-    # TODO: 1. Give Lay on Hands back with heroes.reset_heal(party).
-    #       2. Repeat for at most MAX_ROUNDS rounds:
-    #          a. players_turn. If all monsters are dead, return "win".
-    #          b. monsters_turn. If all players are dead, return "wipe".
-    #          c. For each paladin in the party, call
-    #             heroes.use_lay_on_hands(paladin, party). It checks by itself if
-    #             the paladin is alive and has not used it. Do not change hp or
-    #             heal_used here.
-    #       3. After MAX_ROUNDS rounds, return "wipe".
-    return ""
+    for round in range(MAX_ROUNDS):
+        players_turn(party, room["monsters"])
+        monsters_turn(room["monsters"], party)
+        players = living_targets(party)
+        monsters = living_targets(room["monsters"])
+        if len(monsters) == 0:
+            for player in players:
+                if player["cls"] == "paladin":
+                    if player["heal_used"] == True:
+                        player["heal_used"] = False
+                        heroes.use_lay_on_hands(player, party)
+            return True
+        elif len(players) == 0:
+            return False
+    return False
